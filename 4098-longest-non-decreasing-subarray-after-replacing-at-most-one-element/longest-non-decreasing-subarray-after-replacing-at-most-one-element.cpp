@@ -13,19 +13,13 @@ public:
 
         for(int i = 1;i < n;i++){
             left[i] = (nums[i - 1] <= nums[i]) * left[i - 1] + 1;
-
-            if(left[i] == 1){
-                res = max(left[i - 1] + 1,res);
-            }
-            res = max(res,left[i]);
+            res = max(left[i - 1] + 1,res);
         }
 
         for(int i = n - 2;i >= 0;i--){
             right[i] = (nums[i + 1] >= nums[i]) * right[i + 1] + 1;
-            if(right[i] == 1){
-                res = max(right[i + 1] + 1,res);
-            }
-            res = max(res,right[i]);
+            res = max(right[i + 1] + 1,res);
+            
         }
 
         for(int i = 1;i < n - 1;i++){
